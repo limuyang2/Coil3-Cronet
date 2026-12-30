@@ -1,10 +1,10 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import java.io.FileInputStream
 import java.io.InputStreamReader
 import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
 
     `maven-publish`
     signing
@@ -12,10 +12,14 @@ plugins {
 
 android {
     namespace = "io.github.limuyang2.coil3.cronet"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
-        minSdk = 21
+        minSdk = 24
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -31,26 +35,35 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
     kotlin {
-        jvmToolchain(17)
+        jvmToolchain(21)
+        compilerOptions {
+            languageVersion.set(KotlinVersion.KOTLIN_2_3)
+        }
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
     }
 }
 
 dependencies {
     implementation(libs.coil)
-    implementation(libs.coil.network.core)
-    implementation("io.github.limuyang2:okcronet:1.0.11")
-    compileOnly("org.chromium.net:cronet-api:141.7340.3")
+    api(libs.coil.network.core)
+    api(libs.okcronet)
+    compileOnly(libs.cronet.api)
 }
 
 
 
 //---------- maven upload info -----------------------------------
 
-val versionName = "1.0.3"
+val versionName = "1.0.4"
 
 var signingKeyId = ""//签名的密钥后8位
 var signingPassword = ""//签名设置的密码
@@ -82,7 +95,7 @@ afterEvaluate {
     publishing {
         publications {
             create<MavenPublication>("release") {
-                from(components.findByName("release"))
+                from(components["release"])
                 groupId = "io.github.limuyang2"
                 artifactId = "coil3-cronet"
                 version = versionName
@@ -109,8 +122,8 @@ afterEvaluate {
                     }
 
                     scm {
-                        connection.value("scm:git@github.com:limuyang2/Coil3-Cronet.git")
-                        developerConnection.value("scm:git@github.com:limuyang2/Coil3-Cronet.git")
+                        connection.value("scm:git:https://github.com/limuyang2/Coil3-Cronet.git")
+                        developerConnection.value("scm:git:ssh://git@github.com/limuyang2/Coil3-Cronet.git")
                         url.value("https://github.com/limuyang2/Coil3-Cronet")
                     }
                 }

@@ -1,12 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.github.limuyang.coil3_cronet"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.github.limuyang.coil3_cronet"
@@ -42,11 +45,9 @@ android {
 dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil)
-    implementation(libs.coil.network.core)
     implementation(project(":coil3_cronet"))
-    implementation("org.chromium.net:cronet-api:141.7340.3")
-    implementation("org.chromium.net:cronet-common:141.7340.3")
-    implementation("org.chromium.net:cronet-embedded:141.7340.3")
+    implementation(libs.cronet.api)
+    implementation(libs.cronet.bundled)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

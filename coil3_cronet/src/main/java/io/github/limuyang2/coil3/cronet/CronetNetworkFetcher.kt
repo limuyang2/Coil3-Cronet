@@ -1,8 +1,10 @@
 @file:JvmName("CronetNetworkFetcher")
+@file:OptIn(ExperimentalCoilApi::class)
 
 package io.github.limuyang2.coil3.cronet
 
 import coil3.PlatformContext
+import coil3.annotation.ExperimentalCoilApi
 import coil3.network.CacheStrategy
 import coil3.network.ConnectivityChecker
 import coil3.network.NetworkClient
